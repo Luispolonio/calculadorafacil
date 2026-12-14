@@ -8,7 +8,7 @@ export function Brand() {
       </span>
       <span>
         calculadora<span className="brand-light">fácil</span>
-        <small>LABORATORIO DE MATEMÁTICAS</small>
+        <small>UN LUGAR PARA ENTENDER</small>
       </span>
     </Link>
   );

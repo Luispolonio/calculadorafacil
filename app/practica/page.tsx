@@ -26,7 +26,6 @@ export default function PracticePage() {
             una explicación.
           </p>
         </div>
-        <AdHorizontal />
         <Suspense
           fallback={<p role="status">Preparando tu espacio de práctica…</p>}
         >

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { catalog, bySlug, categories } from "@/lib/catalog";
 import { Header, Footer } from "@/components/site-chrome";
 import MathWorkspace from "@/components/math-workspace";
 import { practiceProse } from "@/lib/math-notation";
 import { MathText } from "@/components/math-formula";
-import { AdHorizontal, AdVertical } from "@/components/ads";
+import { AdHorizontal } from "@/components/ads";
+import GuidedLearning from "@/components/guided-learning";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return catalog.map((t) => ({ slug: t.slug }));
@@ -69,7 +70,7 @@ export default async function CalculatorPage({
                 </div>
               ))}
           </nav>
-          <AdVertical label="Publicidad" />
+
         </aside>
         <div className="calculator-main">
           <div className="tool-breadcrumb">
@@ -79,7 +80,7 @@ export default async function CalculatorPage({
             <span>/</span>
             <span>{tool.title}</span>
           </div>
-          <AdHorizontal />
+
           <div className="tool-page-heading">
             <span className="mono-eyebrow">
               {tool.category.toUpperCase()} / HERRAMIENTA INTERACTIVA
@@ -87,63 +88,12 @@ export default async function CalculatorPage({
             <h1>{tool.title}</h1>
             <p><MathText text={practiceProse(tool.description)}/></p>
           </div>
-          <MathWorkspace key={slug} tool={tool} />
-          <AdHorizontal />
-          <article className="tool-guide" id="guia">
-            <div className="guide-heading">
-              <BookOpen size={22} />
-              <div>
-                <span className="mono-eyebrow">
-                  ENTENDER ANTES DE MEMORIZAR
-                </span>
-                <h2>La idea detrás del cálculo.</h2>
-              </div>
-            </div>
-            <section>
-              <h3>Cómo funciona</h3>
-              <p><MathText text={tool.theory}/></p>
-            </section>
-            <section className="worked-example">
-              <span className="mono-eyebrow">UN EJEMPLO RESUELTO</span>
-              <p><MathText text={tool.example}/></p>
-            </section>
-            <section>
-              <h3>Qué debes tener en cuenta</h3>
-              <p><MathText text={tool.caution}/></p>
-            </section>
-            <p className="guide-reference">
-              Para profundizar:{" "}
-              <a
-                href={
-                  tool.category === "Cálculo"
-                    ? "https://openstax.org/details/books/calculus-volume-1"
-                    : tool.category === "Estadística"
-                      ? "https://openstax.org/details/books/introductory-statistics-2e"
-                      : "https://openstax.org/details/books/precalculus-2e"
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Texto educativo abierto de OpenStax ↗
-              </a>
-              . Las explicaciones y ejemplos de esta página están redactados
-              para CalculadoraFácil.
-            </p>
-          </article>
-          <AdHorizontal />
-          <div className="tool-practice-cta">
-            <div>
-              <span className="mono-eyebrow">AHORA, SIN AYUDA</span>
-              <h2>¿Lo tienes claro? Ponlo a prueba.</h2>
-              <p>
-                Resuelve ejercicios nuevos de este tema y comprueba lo
-                aprendido.
-              </p>
-            </div>
-            <Link href={`/practica?tema=${slug}`} className="button primary">
-              Practicar <ArrowUpRight size={18} />
-            </Link>
-          </div>
+          <nav className="lesson-navigation" aria-label="En esta lección">
+            <a href="#calculadora">Calculadora</a><a href="#aprende">Entender la idea</a><a href="#ejemplo">Ejemplo paso a paso</a>
+          </nav>
+          <div id="calculadora"><MathWorkspace key={slug} tool={tool} /></div>
+
+          <GuidedLearning tool={tool} />
           <AdHorizontal />
           <section className="related-tools">
             <span className="mono-eyebrow">SIGUE EXPLORANDO</span>
@@ -160,7 +110,7 @@ export default async function CalculatorPage({
                 ))}
             </div>
           </section>
-          <AdHorizontal />
+
         </div>
       </main>
       <Footer />

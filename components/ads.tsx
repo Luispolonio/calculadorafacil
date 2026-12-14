@@ -43,6 +43,8 @@ function AdUnit({
   const pushed = useRef(false);
   const ad = useRef<HTMLModElement>(null);
   useEffect(() => {
+    // Local previews must not request live ads or generate test impressions.
+    if (["localhost", "127.0.0.1", "::1", "[::1]"].includes(window.location.hostname)) return;
     const element = ad.current;
     if (!element || pushed.current) return;
 

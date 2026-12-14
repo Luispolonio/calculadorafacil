@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "./learning.css";
 import { LanguageProvider } from "@/components/language-provider";
 
 
